@@ -1,16 +1,17 @@
 <?php
 
+use App\Filament\Pages\ViewBoatVoyage;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
-
-// Mes propres routes
-
 Route::get('/voyages/create', function () {
     return redirect()->route('filament.admin.resources.voyages.create');
 })->name('voyages.create');
+Route::get('/voyages', function () {
+    return redirect()->route('filament.admin.resources.voyages.index');
+})->name('voyages.index');
 Route::get('/pobs/create', function () {
     return redirect()->route('filament.admin.resources.pobs.create');
 })->name('pobs.create');
@@ -26,25 +27,18 @@ Route::get('/robs/create', function () {
 Route::get('/liftings/create', function () {
     return redirect()->route('filament.admin.resources.liftings.create');
 })->name('liftings.create');
-Route::get('/weather_conditions/create', function () {
-    return redirect()->route('filament.admin.resources.weather_conditions.create');
-})->name('weather_conditions.create');
 Route::get('/hses/create', function () {
     return redirect()->route('filament.admin.resources.hses.create');
 })->name('hses.create');
 Route::get('/rhcs/create', function () {
     return redirect()->route('filament.admin.resources.rhcs.create');
 })->name('rhcs.create');
-Route::get('/daily_activities/create', function () {
-    return redirect()->route('filament.admin.resources.daily_activities.create');
-})->name('daily_activities.create');
-
-/*Route::prefix('admin')->middleware(['auth'])->group(function () {
-    // Route vers le formulaire de création
-    Route::get('/pobs/create', [PobResource::class, 'CreatePob'])
-        ->name('filament.resources.pobs.create');
-});*/
-
-Route::get('/test-redirect', function () {
-    return redirect()->route('filament.admin.resources.pobs.create');
-});
+Route::get('/weather-conditions/create', function () {
+    return redirect()->route('filament.admin.resources.weather-conditions.create');
+})->name('weather-conditions.create');
+Route::get('/dailly-activities/create', function () {
+    return redirect()->route('filament.admin.resources.dailly-activities.create');
+})->name('dailly-activities.create');
+Route::get('/save-boat-report', function () {
+    return redirect()->route('filament.admin.resources.reports.saveboatreport');
+})->name('reports_saveboatreport');

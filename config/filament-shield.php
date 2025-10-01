@@ -11,7 +11,6 @@ return [
         'show_model_path' => true,
         'is_scoped_to_tenant' => true,
         'cluster' => null,
-        'enabled' => true,
     ],
 
     'tenant_model' => null,
@@ -87,9 +86,6 @@ return [
 
     'register_role_policy' => [
         'enabled' => true,
-    ],
-    'auth_provider_model' => [
-        'fqcn' => 'App\\Models\\User',
     ],
 
 ];
